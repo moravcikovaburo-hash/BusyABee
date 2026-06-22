@@ -1,0 +1,226 @@
+{
+  "entities": {
+    "User": {
+      "title": "User Profile",
+      "description": "User profile containing community details, reputation, rating and interests",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "avatar": { "type": "string" },
+        "isBee": { "type": "boolean" },
+        "xp": { "type": "integer" },
+        "level": { "type": "string" },
+        "rating": { "type": "number" },
+        "reviewCount": { "type": "integer" },
+        "bio": { "type": "string" },
+        "skills": { "type": "array" },
+        "location": { "type": "string" },
+        "joinedDate": { "type": "string" },
+        "favoriteUserIds": { "type": "array" },
+        "favoriteTaskIds": { "type": "array" },
+        "helperRewardType": { "type": "string" },
+        "helperPrice": { "type": "string" },
+        "interests": { "type": "array" }
+      },
+      "required": ["id", "name", "email", "avatar", "isBee", "xp", "level", "rating", "reviewCount", "bio", "skills", "location", "joinedDate"]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "Review written by a neighbor about a completed task and helper",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "authorName": { "type": "string" },
+        "authorAvatar": { "type": "string" },
+        "rating": { "type": "number" },
+        "comment": { "type": "string" },
+        "date": { "type": "string" },
+        "taskId": { "type": "string" },
+        "taskTitle": { "type": "string" },
+        "beeId": { "type": "string" }
+      },
+      "required": ["id", "authorName", "authorAvatar", "rating", "comment", "date", "beeId"]
+    },
+    "TaskListing": {
+      "title": "Task Listing",
+      "description": "A neighborhood task created by a user",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "category": { "type": "string" },
+        "location": { "type": "string" },
+        "creatorId": { "type": "string" },
+        "creatorName": { "type": "string" },
+        "creatorAvatar": { "type": "string" },
+        "neededDate": { "type": "string" },
+        "xpReward": { "type": "integer" },
+        "status": { "type": "string" },
+        "assignedBeeId": { "type": "string" },
+        "assignedBeeName": { "type": "string" },
+        "rewardType": { "type": "string" },
+        "price": { "type": "string" },
+        "latitude": { "type": "number" },
+        "longitude": { "type": "number" }
+      },
+      "required": ["id", "title", "description", "category", "location", "creatorId", "creatorName", "creatorAvatar", "neededDate", "xpReward", "status", "rewardType", "price"]
+    },
+    "TaskOffer": {
+      "title": "Task Offer / Application",
+      "description": "An offer submitted by a Bee to perform a task",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "beeId": { "type": "string" },
+        "beeName": { "type": "string" },
+        "beeAvatar": { "type": "string" },
+        "beeLevel": { "type": "string" },
+        "beeRating": { "type": "number" },
+        "message": { "type": "string" },
+        "createdDate": { "type": "string" }
+      },
+      "required": ["id", "beeId", "beeName", "beeAvatar", "beeLevel", "beeRating", "message", "createdDate"]
+    },
+    "DirectMessage": {
+      "title": "Direct Message",
+      "description": "A single direct message within a thread",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "senderId": { "type": "string" },
+        "senderName": { "type": "string" },
+        "senderAvatar": { "type": "string" },
+        "text": { "type": "string" },
+        "timestamp": { "type": "string" }
+      },
+      "required": ["id", "senderId", "senderName", "senderAvatar", "text", "timestamp"]
+    },
+    "ChatThread": {
+      "title": "Chat Thread",
+      "description": "A list of threads between users",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "participantIds": { "type": "array" },
+        "otherParticipantId": { "type": "string" },
+        "otherParticipantName": { "type": "string" },
+        "otherParticipantAvatar": { "type": "string" },
+        "otherParticipantTitle": { "type": "string" },
+        "lastMessageText": { "type": "string" },
+        "lastMessageTime": { "type": "string" },
+        "unreadCount": { "type": "integer" }
+      },
+      "required": ["id", "participantIds", "lastMessageText", "lastMessageTime"]
+    },
+    "AppNotification": {
+      "title": "Notification",
+      "description": "Notification for a user triggered by task status changes, messages, or XP milestones",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "body": { "type": "string" },
+        "type": { "type": "string" },
+        "timestamp": { "type": "string" },
+        "read": { "type": "boolean" },
+        "actionPath": { "type": "string" }
+      },
+      "required": ["id", "title", "body", "type", "timestamp", "read"]
+    },
+    "SupportTicket": {
+      "title": "Support Ticket",
+      "description": "Support request submitted by a user",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "ticketId": { "type": "string" },
+        "subject": { "type": "string" },
+        "description": { "type": "string" },
+        "category": { "type": "string" },
+        "status": { "type": "string" },
+        "createdDate": { "type": "string" },
+        "userEmail": { "type": "string" }
+      },
+      "required": ["id", "ticketId", "subject", "description", "category", "status", "createdDate", "userEmail"]
+    },
+    "CommunityReport": {
+      "title": "Community Report",
+      "description": "Moderation report for inappropriate behavior or listings",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "reporterName": { "type": "string" },
+        "reportedName": { "type": "string" },
+        "reason": { "type": "string" },
+        "targetType": { "type": "string" },
+        "targetId": { "type": "string" },
+        "details": { "type": "string" },
+        "status": { "type": "string" },
+        "createdDate": { "type": "string" }
+      },
+      "required": ["id", "reporterName", "reportedName", "reason", "targetType", "targetId", "details", "status", "createdDate"]
+    },
+    "Hive": {
+      "title": "Hive Status",
+      "description": "City Hive registering active bees and status",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "country": { "type": "string" },
+        "city": { "type": "string" },
+        "neighborhood": { "type": "string" },
+        "population": { "type": "integer" },
+        "currentBees": { "type": "integer" },
+        "daysActive": { "type": "integer" },
+        "isActivatedManual": { "type": "boolean" },
+        "customTarget": { "type": "integer" }
+      },
+      "required": ["id", "country", "city", "neighborhood", "population", "currentBees", "daysActive"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profiles collections"
+    },
+    "/tasks/{taskId}": {
+      "schema": "TaskListing",
+      "description": "Listings of chores and help requests with sub-collection for offers"
+    },
+    "/tasks/{taskId}/offers/{offerId}": {
+      "schema": "TaskOffer",
+      "description": "Offers submitted to a task"
+    },
+    "/reviews/{reviewId}": {
+      "schema": "Review",
+      "description": "Permanent review logs for bees"
+    },
+    "/chats/{threadId}": {
+      "schema": "ChatThread",
+      "description": "Thread metadata for direct chats"
+    },
+    "/chats/{threadId}/messages/{messageId}": {
+      "schema": "DirectMessage",
+      "description": "Individual chat messages inside a thread"
+    },
+    "/users/{userId}/notifications/{notifId}": {
+      "schema": "AppNotification",
+      "description": "User-specific event logs and alerts"
+    },
+    "/support/{ticketId}": {
+      "schema": "SupportTicket",
+      "description": "Support and assistance mail submissions"
+    },
+    "/reports/{reportId}": {
+      "schema": "CommunityReport",
+      "description": "Community abuse or scam flags"
+    },
+    "/hives/{hiveId}": {
+      "schema": "Hive",
+      "description": "Neighborhood/City hive coordinates and status"
+    }
+  }
+}

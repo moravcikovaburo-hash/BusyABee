@@ -1,0 +1,6 @@
+{
+  "name": "BusyABee",
+  "description": "A high-fidelity community platform connecting task poster neighbors with local 'Bees' for skills, time, and service swaps.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
